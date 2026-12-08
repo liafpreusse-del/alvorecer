@@ -33,7 +33,7 @@ function paragrafo(texto, indice, ativo=true){
 function render(moverFoco=true){
  const hash=location.hash.slice(1)||'inicio';
  if(hash==='inicio'){
-  main.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">Uma experiência de Lia Preusse</p><h1>alvorecer</h1><p class="author">Lia Preusse</p><p class="quote">“A água quente me abraça. Sou toda água, toda líquida.”</p><div class="actions"><a href="#filme">Assistir <span>↗</span></a><a href="#fragmento-1">Mergulhar <span>→</span></a></div><p class="hero-note small">Um curta-metragem e um conto.<br>Duas maneiras de entrar.<br><a class="script-link" href="https://drive.google.com/file/d/1z8zVNa4y0EQa7Df9tAFWrT3EjE-G32Ek/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Roteiro cinematográfico (abre em outra aba)">Roteiro cinematográfico ↗</a></p></div><div class="hero-image" role="img" aria-label="Mar visto através da vegetação da praia."></div></section>`;
+  main.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">Uma experiência de Lia Preusse</p><h1>alvorecer</h1><p class="author">Lia Preusse</p><p class="quote">“A água quente me abraça. Sou toda água, toda líquida.”</p><div class="actions"><a href="#filme">Assistir <span>↗</span></a><a href="#fragmento-1">Mergulhar <span>→</span></a></div><p class="hero-note small">Um curta-metragem e um conto.<br>Duas maneiras de entrar.<br><span class="orientation">Não há uma ordem obrigatória. Escolha por onde começar e permita-se descobrir as conexões.</span><br><a class="script-link" href="https://drive.google.com/file/d/1z8zVNa4y0EQa7Df9tAFWrT3EjE-G32Ek/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Roteiro cinematográfico (abre em outra aba)">Roteiro cinematográfico ↗</a></p></div><div class="hero-image" role="img" aria-label="Mar visto através da vegetação da praia."></div></section>`;
  } else if(/^fragmento-[1-8]$/.test(hash)){
   const i=Number(hash.split('-')[1])-1, [img,alt,legenda]=imagens[i];
   sessionStorage.setItem('alvorecer-retorno',hash);
@@ -49,6 +49,7 @@ function render(moverFoco=true){
  document.title=(hash==='inicio'?'alvorecer':hash==='filme'?'O curta':hash==='creditos'?'Créditos':'Leitura')+' — Lia Preusse';
  window.scrollTo(0,0); if(moverFoco) main.focus({preventScroll:true});
 }
+document.querySelector('#nav-leitura').addEventListener('click', e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); location.hash = 'leitura'; } });
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
 window.addEventListener('hashchange',()=>render()); render(false);
 
